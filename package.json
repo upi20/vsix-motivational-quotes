@@ -2,7 +2,7 @@
   "name": "motivational-quotes",
   "displayName": "Motivational Quotes",
   "description": "Display random motivational quotes in Explorer to inspire developers",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "upi20",
   "repository": {
     "type": "git",

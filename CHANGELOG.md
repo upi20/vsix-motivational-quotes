@@ -2,6 +2,17 @@
 
 All notable changes to the "Motivational Quotes" extension will be documented in this file.
 
+## [1.1.0] - 2026-01-02
+
+### Fixed
+- Quote text now displays in full without truncation ("..." removed)
+- Improved quote display using description property for better text wrapping
+- Long quotes now wrap to multiple lines properly
+
+### Changed
+- Quote label changed to "🌟 Quote" with full text in description
+- Better visual layout for long motivational quotes
+
 ## [1.0.0] - 2026-01-02
 
 ### Added

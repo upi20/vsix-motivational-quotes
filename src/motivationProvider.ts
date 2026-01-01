@@ -113,20 +113,16 @@ export class MotivationalQuotesProvider implements vscode.TreeDataProvider<Quote
     const config = vscode.workspace.getConfiguration('motivationalQuotes');
     const showAuthor = config.get<boolean>('showAuthor', true);
 
-    // Main quote display
-    let quoteLabel = `🌟 ${this.currentQuote.text}`;
-
-    // Truncate if too long
-    if (quoteLabel.length > 100) {
-      quoteLabel = quoteLabel.substring(0, 97) + '...';
-    }
-
+    // Main quote display - use description for full text display
     const quoteItem = new QuoteTreeItem(
-      quoteLabel,
+      '🌟 Quote',  // Short label
       vscode.TreeItemCollapsibleState.None,
       this.currentQuote,
       'quote'
     );
+
+    // Set description to show full quote text (supports wrapping)
+    quoteItem.description = this.currentQuote.text;
 
     items.push(quoteItem);
 
