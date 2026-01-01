@@ -1,0 +1,126 @@
+{
+  "name": "motivational-quotes",
+  "displayName": "Motivational Quotes",
+  "description": "Display random motivational quotes in Explorer to inspire developers",
+  "version": "1.0.0",
+  "publisher": "upi20",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/upi20/vsix-motivational-quotes.git"
+  },
+  "bugs": {
+    "url": "https://github.com/upi20/vsix-motivational-quotes/issues"
+  },
+  "homepage": "https://github.com/upi20/vsix-motivational-quotes#readme",
+  "author": {
+    "name": "upi20"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "motivation",
+    "quotes",
+    "inspiration",
+    "productivity"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "motivational-quotes-container",
+          "title": "Motivasi Harian",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "motivationalQuotes",
+          "name": "💡 Motivasi Harian"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "motivationalQuotes.refresh",
+        "title": "Refresh Quote",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "motivationalQuotes.copyQuote",
+        "title": "Copy Quote to Clipboard"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "motivationalQuotes.refresh",
+          "when": "view == motivationalQuotes",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Motivational Quotes",
+      "properties": {
+        "motivationalQuotes.language": {
+          "type": "string",
+          "default": "id",
+          "enum": [
+            "id",
+            "en",
+            "both"
+          ],
+          "description": "Language for quotes (id=Indonesian, en=English, both=Mixed)"
+        },
+        "motivationalQuotes.autoRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh quote on VS Code startup"
+        },
+        "motivationalQuotes.showAuthor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show quote author if available"
+        },
+        "motivationalQuotes.category": {
+          "type": "string",
+          "default": "all",
+          "enum": [
+            "all",
+            "motivation",
+            "productivity",
+            "inspiration"
+          ],
+          "description": "Filter quotes by category"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  }
+}
